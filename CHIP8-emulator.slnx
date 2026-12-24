@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="CHIP8-emulator/CHIP8-emulator.vcxproj" Id="f6a01e1e-2f3e-48ae-896a-cdf9cbe01721" />
+</Solution>
