@@ -44,3 +44,32 @@ void Chip8::init() {
 
 
 }
+
+void Chip8::emulateCycle()
+{
+	//Fetch Opcode
+	unsigned short opcode1 = m_stack[m_pc];
+	unsigned short opcode2 = m_stack[m_pc];
+
+
+
+
+	//Decode it 
+	//Exectute it
+	
+	//Update timers
+	decrease_timers(m_delay_timer, m_sound_timer);
+}
+
+int decrease_timers(int m_delay_timer, int m_sound_timer) {
+
+	if (m_delay_timer > 0) {
+		m_delay_timer -= 1;
+	}
+
+	if (m_sound_timer > 0) {
+		m_sound_timer -= 1;
+	}
+
+	return m_sound_timer, m_delay_timer;
+}
