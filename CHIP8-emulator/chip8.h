@@ -4,7 +4,7 @@
 class Chip8 {
 private:
 	unsigned short m_Opcode;		//opcode
-	uint8_t V[16];					//V registers
+	uint8_t m_V[16];					//V registers
 	unsigned short m_I;				//Index register
 	unsigned short m_pc;				//program counter
 	

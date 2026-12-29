@@ -4,6 +4,8 @@
 #include "chip8.h"
 #include <math.h>
 #include <time.h>
+#include <cstdio>
+#include <cstdlib>
 
 unsigned char chip8_fontset[80]{
 0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
@@ -36,26 +38,48 @@ void Chip8::init() {
 	for (int i = 0; i < sizeof(m_gfx), i++;) {
 		m_gfx[i] = 0;
 	};
-	
 
+	//clear display
+	for (auto& a : m_gfx) {
+		for (auto& b : a) {
+			b = 0;
+		}
+	}
+
+	//clear stack
+	m_stack = memset(m_stack, 0, sizeof(m_stack));
+
+	//clear registers V0-VF
+	m_V = memset(m_stack, 0, sizeof(m_V));
+
+	//clear memory
+	m_memory = memset(m_V, 0, sizeof(m_V));
+
+	//load fontset
+	for (int i = 0; i < 80; ++i) {
+		m_memory[i] = chip8_fontset[i];
+	}
+	
 	//reset timers
 	m_delay_timer = 0;
 	m_sound_timer = 0;
-
 
 }
 
 void Chip8::emulateCycle()
 {
 	//Fetch Opcode
-	unsigned short opcode1 = m_stack[m_pc];
-	unsigned short opcode2 = m_stack[m_pc];
+	unsigned short opcode;
+	opcode = m_memory[m_pc] >> 8 | m_memory[m_pc + 1];
+
+	//Decode it		
+	
 
 
 
-
-	//Decode it 
 	//Exectute it
+
+
 	
 	//Update timers
 	decrease_timers(m_delay_timer, m_sound_timer);
